@@ -290,163 +290,158 @@
     }
     ```
 
-## Children Endpoints
-
-
-
-
-
-
-* Update Children Endpoint: `get /api/v1/classrooms/:classroom_id/children/:id`
-
-  * Need: The `:classroom_id` and `:id` in the URI as well as params sent with any changes desired:
-    ```ruby
-    {
-      child: {
-        "first_name": "child.first_name"
-
-      }
-    }
-    ```
-
+## Teachers Endpoints
+* Teachers Index Endpoint: `get /api/v1/teachers/`
 
   * Response:
+     ```json
+          {
+            "data":
+            [
+              {
+                "id": "403",
+                "type": "teacher",
+                "attributes":
+               {
+                 "first_name": "teacher.first_name",
+                 "last_name": "teacher.last_name",
+                 "email": "teacher.email",
+                 "address": "teacher.address",
+                 "phone_number": "teacher.phone_number",
+                 "google_image_url": "teacher.google_image_url",
+                 "google_id": "teacher.google_id"
+                }
+               },
+             {
+               "id": "404",
+               "type": "teacher",
+               "attributes": 
+               {
+                 "first_name": "Setsuko",
+                 "last_name": "Roob",
+                 "email": "marcellus_cummerata@gusikowski.name",
+                 "address": "985 Konopelski Lodge, South Kimport, MA 02272",
+                 "phone_number": "1-243-316-9029",
+                 "google_image_url": "https://robohash.org/quaeratminuset.png?size=300x300&set=set1",
+                 "google_id": "473g4npyj4b6axasxzl4b"}
+               },
+             {
+                "id": "427",
+                "type": "teacher",
+                "attributes": 
+                {
+                  "first_name": "Brendan",
+                  "last_name": "Skiles",
+                  "email": "tyron@stroman.biz",
+                  "address": "Suite 374 918 Davis Fort, Bertramton, VA 25286-1048",
+                  "phone_number": "1-290-736-4222",
+                  "google_image_url": "https://robohash.org/doloribusquoeos.png&size=300x300&set=set1",
+                  "google_id": "ni3n6rqlzv5ernjbfbni4"
+                }
+              }
+            ]
+          }
+     ```
+
+* Teacher Show Endpoint: `get /api/v1/teachers/:id`
+  
+  * Need: `:id` in the URI
+
+  * Response:
+     ```json
+          {
+            "data":
+            {
+              "id": "480",
+              "type": "teacher",
+              "attributes": 
+              {
+                "first_name": "Rupert",
+                "last_name": "Volkman",
+                "email": "marc.kris@kreiger.co",
+                "address": "32537 Keebler Drive, Marcelinofort, IN 78447-2671",
+                "phone_number": "1-742-947-4664",
+                "google_image_url": "https://robohash.org/innonnon.png?size=300x300&set=set1",
+                "google_id": "lm9cafteyhh1bij1kz2z5"
+              }
+            }
+          }
+     ```
+
+* Teacher Create Endpoint: `post /api/v1/teachers`
+
+  * Need: The following params:
     ```json
-    {
-      "data": {
-        "id": "artist.id",
-        "type": "artist",
-        "attributes": {
-          "username": "Updated username if updated",
-          "password_digest": "Updated digest if password updated",
-          "director_id": "director.id"
-        }
-      }
-    }
+         {
+           "first_name": "teacher.first_name",
+           "last_name": "teacher.last_name",
+           "email": "teacher.email",
+           "address": "teacher.address",
+           "phone_number": "teacher.phone_number",
+           "google_image_url": "teacher.google_image_url",
+           "google_id": "teacher.google_id"
+         }
     ```
-* Delete Director's Artist Endpoint: `delete /api/v1/directors/:director_id/artists/:id`
+
+  * Sample Response:
+     ```json
+          {
+            "data": 
+            {
+              "id": "582",
+              "type": "teacher",
+              "attributes": 
+              {
+                "first_name": "Jeri",
+                "last_name": "Schultz",
+                "email": "lavelle@rippin-bergstrom.info",
+                "address": "Suite 291 58029 Tana Ranch, Port Avery, WV 92451-5546",
+                "phone_number": "224.411.7737",
+                "google_image_url": "https://robohash.org/veritatisutqui.png?size=300x300&set=set1",
+                "google_id": "ly9jx6rmy9kl2frju2eh5"
+              }
+            }
+          }
+     ```
+* Teacher Update Endpoint: `post /api/v1/teachers/:id/`
+
+  * Need: The `:id` in the URI as well as params sent with any changes desired:
+     ```json
+         {
+           "first_name": "teacher.first_name",
+           "last_name": "teacher.last_name",
+           "email": "teacher.email",
+           "address": "teacher.address",
+           "phone_number": "teacher.phone_number",
+           "google_image_url": "teacher.google_image_url",
+           "google_id": "teacher.google_id"
+         }
+     ```
+
+  * Response: 
+     ```json
+          {
+            "data":
+            {
+              "id": "teacher.id",
+              "type": "teacher",
+              "attributes": 
+              {
+                "first_name": "teacher.first_name",
+                "last_name": "teacher.last_name",
+                "email": "teacher.email",
+                "address": "teacher.address",
+                "phone_number": "teacher.phone_number",
+                "google_image_url": "teacher.google_image_url",
+                "google_id": "teacher.google_id"
+              }
+            }
+
+* Parent Destroy Endpoint: `delete /api/v1/parents/:id`
 
   * Need: Just the `:director_id` and `:id` in the uri
 
   * Response: Response will not return anything in the body, only a `204` for the status code
-
-
-## Event Endpoints
-
-* Create Artist Image Endpoint: `post /api/v1/artists/:artist_id/images`
-
-  * Need: The `artist_id` in the uri as well as:
-
-    ```ruby
-    {
-      title: 'status',
-      description: 'description',
-      image: 'signed_blob_id'
-    }
-    ```
-
-  * Response:
-    ```json
-    {
-      "data": [
-       {
-        "id": "image1_id",
-        "type": "image",
-        "attributes": {
-           "status": "image1.status",
-           "description": "image1.description",
-           "tags": "image1.tag",
-           "title": "image1.title",
-           "artist_id": "artist.id",
-           "upload_url": "upload_url",
-          }
-        }
-    ```
-
-* Get all Artist's Images Endpoint: `get /api/v1/artists/:artist_id/images`
-
-  * Need: Just the `:artist_id` in the uri
-
-  * Response:
-    ```json
-    {
-      "data": [
-       {
-        "id": "image1_id",
-        "type": "image",
-        "attributes": {
-           "status": "image1.status",
-           "description": "image1.description",
-           "tags": "image1.tag",
-           "title": "image1.title",
-           "artist_id": "artist.id",
-           "upload_url": "upload_url",
-          }
-        },
-        {
-        "id": "image2_id",
-        "type": "image",
-        "attributes": {
-           "status": "image1.status",
-           "description": "image1.description",
-           "tags": "image1.tag",
-           "title": "image1.title",
-           "artist_id": "artist.id",
-           "upload_url": "upload_url",
-          }
-        },
-        {
-        "id": "image3_id",
-        "type": "image",
-        "attributes": {
-           "status": "image1.status",
-           "description": "image1.description",
-           "tags": "image1.tag",
-           "title": "image1.title",
-           "artist_id": "artist.id",
-           "upload_url": "upload_url",
-          }
-        }
-      ]
-    }
-    ```
-
-* Update Artist Image Endpoint: `get /api/v1/artists/:id/images/:id`
-
-  * Need: The `:artist_id` and `:id` in the uri as well as any/all of the following:
-    ```ruby
-    {
-      image: {
-        status: 'status',
-        description: 'description',
-        tags: 'tag',
-        title: 'title'
-      }
-    }
-    ```
-
-  * Response:
-    ```json
-    {
-      "data": {
-        "id": "image_id",
-        "type": "image",
-        "attributes": {
-          "status": "Updated status if updated",
-          "description": "Updated description if description updated",
-          "tags": "Updated tags if tags updated",
-          "title": "Updated title if title updated",
-          "artist_id": "artist_id"
-        }
-      }
-    }
-    ```
-* Delete Artist's Image Endpoint: `delete /api/v1/artists/:id/images/:id`
-
-  * Need: Just the `:artist_id` and `:id` in the uri
-
-  * Response: Response will not return anything in the body, only a `204` for the status code
-
 
 ## Error Handling
 
